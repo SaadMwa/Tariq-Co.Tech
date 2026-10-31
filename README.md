@@ -10,11 +10,16 @@ Static website for **Tariq & Co.Tech**, positioned as a premium software studio 
 - Project data centralized in `script.js` with clear contributor attribution.
 - Real project screenshots are loaded from `images/` where available.
 
-## Project Ownership
+## Projects
 
-Saad Tariq:
-- Yousafzai Agri Foods
-- Crispiano Cafe
+Featured Work:
+- **VidaAI**: Full-stack AI assessment platform with background worker queue (BullMQ/Redis) and real-time WebSockets.
+- **AI Business Management Platform**: Conversational SaaS platform executing natural-language CRUD workflows via Gemini API.
+- **University Website & CMS**: Dynamic institutional website and custom MySQL-backed content management system.
+
+Additional Work:
+- **Yousafzai Agri Foods**: B2B supply operations platform and direct quote system.
+- **Crispiano Cafe**: Hospitality web experience and direct ordering flow.
 
 ## Local Preview
 
