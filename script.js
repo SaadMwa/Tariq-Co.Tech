@@ -11,11 +11,125 @@ const people = {
   }
 };
 
+const DELETED_SLUG_REDIRECTS = [
+  'techstem-technologies',
+  'online-course-landing-page',
+  'e-commerce-app',
+  'dental-clinic',
+  'veylora-the-fine-dining',
+  'veylora'
+];
+
 const projects = [
   {
+    name: 'VidaAI',
+    slug: 'vidaai',
+    category: 'AI Assessment Platform',
+    year: '2026',
+    role: 'Full-Stack Architecture & Engineering',
+    status: 'In Development',
+    visualLabel: 'AI Assessment Generator',
+    // TODO: Add VidaAI screenshot to images/ and update image path
+    image: null,
+    // TODO: Add verified Live Demo URL when ready to display button
+    liveUrl: null,
+    liveLabel: 'Live Demo',
+    // TODO: Add verified GitHub URL when ready to display button
+    githubUrl: null,
+    hook: 'An AI assessment generator that stays fast and responsive, even while heavy AI work runs in the background.',
+    description: 'An AI assessment generator that stays fast and responsive, even while heavy AI work runs in the background.',
+    challenge: 'AI generation takes about 15 seconds. Running it inside a normal request would freeze the app and hurt the user experience.',
+    built: 'A full-stack platform where educators generate assessments with AI. Generation runs in background worker services so the main app never blocks, and users see live progress in real time.',
+    highlights: [
+      'Background job processing with a queue system, so heavy tasks never slow the main API',
+      'Real-time status updates pushed to the UI via WebSockets',
+      'Unit tests covering job processing and API logic, for reliability'
+    ],
+    technologies: ['Next.js', 'Express', 'MongoDB', 'Redis', 'BullMQ', 'WebSockets'],
+    services: ['System Architecture', 'Background Queues', 'Real-Time WebSockets', 'API Reliability'],
+    collaborators: [],
+    problem: 'AI generation takes about 15 seconds. Running it inside a normal request would freeze the app and hurt the user experience.',
+    system: 'A full-stack platform where educators generate assessments with AI. Generation runs in background worker services so the main app never blocks, and users see live progress in real time.',
+    result: 'A responsive, resilient assessment platform that handles heavy AI workflows without UI degradation or request timeouts.',
+    engineering: 'Decoupled background worker architecture using BullMQ and Redis to isolate CPU-intensive LLM workflows from the primary API process. Live job status updates are broadcast via persistent WebSocket channels directly to the Next.js client, backed by comprehensive unit tests covering queue orchestration and API endpoints.',
+    featured: true
+  },
+  {
+    name: 'AI Business Management Platform',
+    slug: 'ai-business-management-platform',
+    category: 'Conversational Business SaaS',
+    year: '2026',
+    role: 'Full-Stack & AI Systems Engineering',
+    status: 'Live',
+    visualLabel: 'AI Management Platform',
+    image: 'images/aisaas.png',
+    // TODO: Add verified Live Site URL when ready to display button
+    liveUrl: null,
+    liveLabel: 'Live Site',
+    // TODO: Add verified GitHub URL when ready to display button
+    githubUrl: null,
+    hook: 'Manage your business data by simply typing what you want.',
+    description: 'Manage your business data by simply typing what you want.',
+    challenge: 'Traditional dashboards need menus, forms, and training. Non-technical users just want to say "add this" or "show me that."',
+    built: 'A SaaS platform where users create, read, update, and delete business records using plain-language commands, powered by the Gemini API with responses in about 3 seconds.',
+    highlights: [
+      'Natural-language commands translated into the right database operations',
+      'Secure authentication with JWT',
+      'Separate frontend and backend, deployed independently on Vercel for easier scaling and maintenance',
+      'Integration tests confirming each command does exactly what the user intended'
+    ],
+    technologies: ['React', 'Node.js', 'MongoDB', 'Gemini API', 'JWT'],
+    services: ['Conversational UI', 'API Integration', 'Authentication & JWT', 'Integration Testing'],
+    collaborators: [],
+    problem: 'Traditional dashboards need menus, forms, and training. Non-technical users just want to say "add this" or "show me that."',
+    system: 'A SaaS platform where users create, read, update, and delete business records using plain-language commands, powered by the Gemini API with responses in about 3 seconds.',
+    result: 'Intuitive business data management delivering rapid ~3-second conversational CRUD operations without complex database forms.',
+    engineering: 'Engineered an intent-parsing pipeline leveraging the Gemini API to reliably map natural-language business prompts into safe database transactions. Built with a decoupled frontend and backend deployed independently on Vercel, guarded by comprehensive integration test suites verifying command fidelity and authorization states.',
+    featured: true
+  },
+  {
+    name: 'University Website & CMS',
+    slug: 'university-website-cms',
+    category: 'Dynamic CMS & Web Platform',
+    year: '2026',
+    role: 'CMS Engineering & Full-System Delivery',
+    status: 'Delivered',
+    visualLabel: 'Institutional CMS',
+    image: 'images/university-cms.svg',
+    // TODO: Add verified links if provided in the future (Buttons: none unless provided)
+    liveUrl: null,
+    githubUrl: null,
+    hook: 'From a static page to a fully manageable website, with no developer needed for updates.',
+    description: 'From a static page to a fully manageable website, with no developer needed for updates.',
+    challenge: "The university's website was static, so every change required a developer. The hosting environment also limited the technology options.",
+    built: 'A dynamic website with an admin panel where staff manage page content, announcements, faculty listings, and media uploads themselves.',
+    highlights: [
+      'Custom CMS backed by MySQL',
+      "Technology chosen to fit the client's server constraints",
+      'Delivered as a complete system and handed over for deployment'
+    ],
+    technologies: ['PHP', 'MySQL', 'HTML', 'CSS', 'Bootstrap'],
+    services: ['Custom CMS Architecture', 'Admin Dashboard', 'Database Design', 'Client Handover'],
+    collaborators: [],
+    problem: "The university's website was static, so every change required a developer. The hosting environment also limited the technology options.",
+    system: 'A dynamic website with an admin panel where staff manage page content, announcements, faculty listings, and media uploads themselves.',
+    result: 'A self-sustaining institutional platform allowing non-technical staff to publish announcements, faculty profiles, and updates autonomously.',
+    engineering: 'Built a custom relational content management engine designed to run seamlessly on restricted server infrastructure. Employs lightweight PHP and MySQL with a clean administrative interface, complete schema migrations, and full operational documentation for independent deployment.',
+    featured: true
+  },
+  {
     name: 'Yousafzai Agri Foods',
+    slug: 'yousafzai-agri-foods',
     category: 'B2B supply website',
     description: 'A unified operations platform designed to replace manual buyer inquiries with a structured, credible product catalog and direct quote system.',
+    hook: 'A structured B2B digital catalog and direct quote system replacing manual buyer inquiries.',
+    challenge: 'The business needed a credible public presence that could support supplier conversations and make the offer easy to understand.',
+    built: 'The site was structured around clarity: company context, product communication, and a short path to inquiry.',
+    highlights: [
+      'Structured catalog and direct quote request workflow',
+      'Optimized static delivery for international loading speed',
+      'Clean supplier positioning built around buyer inquiries'
+    ],
     year: '2026',
     role: 'Project lead',
     services: ['Web strategy', 'Responsive website', 'Business positioning'],
@@ -23,7 +137,8 @@ const projects = [
     visualLabel: 'Live business site',
     image: 'images/yousafzay.PNG',
     liveUrl: 'https://yousafzaiagrifoods.com/',
-    slug: 'yousafzai-agri-foods',
+    liveLabel: 'Live Site',
+    githubUrl: null,
     technologies: ['B2B Supply', 'Quote System', 'Digital Storefront'],
     collaborators: [
       { ...people.saad, creditRole: 'Product Direction & Engineering' }
@@ -32,19 +147,30 @@ const projects = [
     system: 'The site was structured around clarity: company context, product communication, and a short path to inquiry.',
     result: 'A focused responsive website that presents the business as a serious supplier rather than a generic brochure.',
     engineering: 'The implementation prioritizes fast loading, simple navigation, and maintainable static delivery.',
-    featured: true
+    featured: false
   },
   {
     name: 'Crispiano Cafe',
+    slug: 'crispiano-cafe',
     category: 'Hospitality web experience',
     description: 'A dedicated web experience built to transition scattered social media traffic into a centralized ordering path with a premium atmosphere.',
+    hook: 'Transitioning scattered social traffic into a centralized ordering path with a premium atmosphere.',
+    challenge: 'The cafe needed a web presence that communicated atmosphere and made common customer actions easy.',
+    built: 'The interface uses a warm visual direction, clear navigation, and menu-focused content hierarchy.',
+    highlights: [
+      'Atmospheric hospitality design with clear menu architecture',
+      'Direct ordering funnel replacing fragmented social direct messages',
+      'Responsive performance optimized for mobile guests'
+    ],
     year: '2026',
     role: 'Project lead',
     services: ['Front-end build', 'Hospitality UI', 'Responsive experience'],
     status: 'Live',
+    visualLabel: 'Hospitality experience',
     image: 'images/crispiano_cafe.PNG',
     liveUrl: 'https://crispiano-cafe-eight.vercel.app/',
-    slug: 'crispiano-cafe',
+    liveLabel: 'Live Site',
+    githubUrl: null,
     technologies: ['Hospitality Web', 'Direct Ordering', 'Menu Management'],
     collaborators: [
       { ...people.saad, creditRole: 'Product Direction & Engineering' }
@@ -53,7 +179,7 @@ const projects = [
     system: 'The interface uses a warm visual direction, clear navigation, and menu-focused content hierarchy.',
     result: 'A responsive hospitality website with a strong first impression and visible ordering path.',
     engineering: 'The build keeps the presentation lightweight while preserving large visual impact.',
-    featured: true
+    featured: false
   }
 ];
 
@@ -174,15 +300,76 @@ function renderProjectCredits(project) {
   `;
 }
 
-function renderProjectCta(project, linkUrl) {
-  const isCaseStudy = Boolean(project.slug);
-  const attrs = isCaseStudy ? '' : 'target="_blank" rel="noopener noreferrer"';
+function renderCardButtons(project) {
+  const buttons = [];
+
+  // Live URL (Demo / Site)
+  if (project.liveUrl) {
+    const liveLabel = project.liveLabel || (project.status === 'Live' ? 'Live Site' : 'Live Demo');
+    buttons.push(`<a href="${project.liveUrl}" class="button button-secondary button-sm" target="_blank" rel="noopener noreferrer" aria-label="${project.name} ${liveLabel} (opens in new tab)"><span class="button-label">${liveLabel}</span> <span class="link-arrow" aria-hidden="true">↗</span></a>`);
+  }
+
+  // GitHub URL
+  if (project.githubUrl) {
+    buttons.push(`<a href="${project.githubUrl}" class="button button-secondary button-sm" target="_blank" rel="noopener noreferrer" aria-label="${project.name} GitHub Repository (opens in new tab)"><span class="button-label">GitHub</span> <span class="link-arrow" aria-hidden="true">↗</span></a>`);
+  }
+
+  // View Case Study button
+  if (project.slug) {
+    buttons.push(`<a href="/work/${project.slug}" class="button button-primary button-sm"><span class="button-label">View Case Study</span> <span class="button-icon" aria-hidden="true">-&gt;</span></a>`);
+  }
+
+  if (!buttons.length) return '';
+  return `<div class="project-card-actions">${buttons.join('')}</div>`;
+}
+
+function renderProjectCardContent(project) {
+  const hook = project.hook || project.description || '';
+  const challenge = project.challenge || project.problem || '';
+  const built = project.built || project.system || '';
+  const highlights = project.highlights || [];
+  const technologies = project.technologies || [];
+
   return `
-    <a href="${linkUrl}" class="project-case-row" ${attrs}>
-      <span>${isCaseStudy ? 'Explore the full project' : 'Open live project'}</span>
-      <strong>${isCaseStudy ? 'View Case Study' : 'Explore'}</strong>
-      <i aria-hidden="true">-&gt;</i>
-    </a>
+    <div class="project-line">
+      <span>${project.year}</span>
+      <span>${project.category}</span>
+    </div>
+    <h3 class="project-name">${project.name}</h3>
+    ${hook ? `<p class="project-hook">${hook}</p>` : ''}
+
+    <div class="project-card-intel">
+      ${challenge ? `
+        <div class="project-intel-block">
+          <span class="project-intel-label">Challenge</span>
+          <p>${challenge}</p>
+        </div>
+      ` : ''}
+      ${built ? `
+        <div class="project-intel-block">
+          <span class="project-intel-label">What Was Built</span>
+          <p>${built}</p>
+        </div>
+      ` : ''}
+    </div>
+
+    ${highlights.length ? `
+      <div class="project-highlights">
+        <span class="project-intel-label">Key Highlights</span>
+        <ul class="project-highlights-list">
+          ${highlights.map(h => `<li>${h}</li>`).join('')}
+        </ul>
+      </div>
+    ` : ''}
+
+    ${technologies.length ? `
+      <div class="project-tech-chips" aria-label="Technologies used in ${project.name}">
+        ${technologies.map(t => `<span class="tech-pill">${t}</span>`).join('')}
+      </div>
+    ` : ''}
+
+    ${renderProjectCredits(project)}
+    ${renderCardButtons(project)}
   `;
 }
 
@@ -209,16 +396,17 @@ function renderMedia(project) {
   }
 
   return `
-    <div class="media-canvas media-canvas-abstract" role="img" aria-label="${project.name} live project proof without a local screenshot asset">
+    <div class="media-canvas media-canvas-abstract" role="img" aria-label="${project.name} architecture preview">
       <span class="media-depth-bg" aria-hidden="true"></span>
       <div class="abstract-window">
-        <span>${project.visualLabel}</span>
+        <span>${project.visualLabel || project.category}</span>
         <strong>${project.name}</strong>
+        <p class="abstract-placeholder-note">Production Architecture &amp; Service Pipeline</p>
         <div class="abstract-flow"><i></i><i></i><i></i><i></i></div>
       </div>
       <div class="detail-screen abstract-detail" aria-hidden="true">
-        <span>Inquiry path</span>
-        <strong>Supplier -> Buyer</strong>
+        <span>Pipeline</span>
+        <strong>Queue -&gt; Worker -&gt; WS</strong>
       </div>
     </div>
   `;
@@ -242,15 +430,7 @@ function renderFeaturedProjects() {
         ${!isLarge ? `<div class="tile-image" data-project-media data-cursor-label="${project.slug ? 'VIEW CASE' : 'EXPLORE'}" data-link="${linkUrl}">${renderMedia(project)}</div>` : ''}
         
         <div class="${isLarge ? 'project-brief' : 'tile-body'}">
-          <div class="project-line">
-            <span>${isLarge ? '0' + (index + 1) : project.year}</span>
-            <span>${isLarge ? project.year : project.category}</span>
-          </div>
-          <h3>${project.name}</h3>
-          <p class="${isLarge ? 'project-description' : ''}">${project.description}</p>
-          ${isLarge ? `<p class="project-services">${project.services.join(' / ')}</p>` : ''}
-          ${renderProjectCredits(project)}
-          ${renderProjectCta(project, linkUrl)}
+          ${renderProjectCardContent(project)}
         </div>
         
         ${isLarge ? `
@@ -274,16 +454,11 @@ function renderArchiveProjects() {
     const linkUrl = project.slug ? '/work/' + project.slug : (project.liveUrl || '#');
     return `
     <article class="project-tile ${project.featured ? 'is-featured' : ''}" data-project-card>
-      <div class="tile-image" data-project-media data-cursor-label="${project.slug ? 'VIEW CASE' : 'EXPLORE'}" data-link="${linkUrl}">${renderMedia(project)}</div>
+      <div class="tile-image" data-project-media data-cursor-label="${project.slug ? 'VIEW CASE' : 'EXPLORE'}" data-link="${linkUrl}">
+        ${renderMedia(project)}
+      </div>
       <div class="tile-body">
-        <div class="project-line">
-          <span>${project.year}</span>
-          <span>${project.category}</span>
-        </div>
-        <h3>${project.name}</h3>
-        <p>${project.description}</p>
-        ${renderProjectCredits(project)}
-        ${renderProjectCta(project, linkUrl)}
+        ${renderProjectCardContent(project)}
       </div>
     </article>
   `}).join('');
@@ -294,41 +469,83 @@ function renderCaseStudy(slug) {
   const project = projects.find(p => p.slug === slug);
   if (!project) return false;
 
-  document.getElementById('csTitle').textContent = project.name;
-  document.getElementById('csPositioning').textContent = project.description;
+  const titleEl = document.getElementById('csTitle');
+  const posEl = document.getElementById('csPositioning');
+  if (titleEl) titleEl.textContent = project.name;
+  if (posEl) posEl.textContent = project.hook || project.description;
   
   const hero = document.getElementById('csHero');
-  if (project.image) {
-    hero.innerHTML = `<img src="${assetPath(project.image)}" alt="${project.name} preview">`;
-  } else {
-    hero.innerHTML = `<div style="padding:120px; text-align:center; background:var(--surface);"><h2 style="font-family:'Manrope',sans-serif;">${project.name}</h2><p>No preview available</p></div>`;
+  if (hero) {
+    if (project.image) {
+      hero.innerHTML = `<img src="${assetPath(project.image)}" alt="${project.name} preview">`;
+    } else {
+      hero.innerHTML = `
+        <div class="cs-placeholder-hero" role="img" aria-label="${project.name} architecture preview">
+          <div class="cs-placeholder-inner">
+            <span class="cs-placeholder-kicker">${project.category}</span>
+            <h2>${project.name}</h2>
+            <p>${project.hook || project.description}</p>
+            <div class="cs-placeholder-tags">
+              ${(project.technologies || []).map(t => `<span class="tech-pill">${t}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
   }
 
-  document.getElementById('csMetadata').innerHTML = `
-    <div class="cs-meta-item"><dt>Year</dt><dd>${project.year}</dd></div>
-    <div class="cs-meta-item"><dt>Type</dt><dd>${project.category}</dd></div>
-    <div class="cs-meta-item"><dt>Services</dt><dd>${project.services ? project.services.join('<br>') : 'Development'}</dd></div>
-    ${project.liveUrl ? `<div class="cs-meta-item"><dt>Live Product</dt><dd><a href="${project.liveUrl}" target="_blank" class="text-link">${project.liveUrl.replace('https://', '')} -&gt;</a></dd></div>` : ''}
-  `;
+  const metaEl = document.getElementById('csMetadata');
+  if (metaEl) {
+    const actions = [];
+    if (project.liveUrl) {
+      actions.push(`<a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="text-link">${project.liveLabel || 'Live Product'} ↗</a>`);
+    }
+    if (project.githubUrl) {
+      actions.push(`<a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" class="text-link">GitHub ↗</a>`);
+    }
+
+    metaEl.innerHTML = `
+      <div class="cs-meta-item"><dt>Year</dt><dd>${project.year}</dd></div>
+      <div class="cs-meta-item"><dt>Type</dt><dd>${project.category}</dd></div>
+      <div class="cs-meta-item"><dt>Core Tech</dt><dd>${(project.technologies || []).slice(0, 4).join(', ')}</dd></div>
+      <div class="cs-meta-item"><dt>Links</dt><dd>${actions.length ? actions.join(' &middot; ') : 'Internal / Private System'}</dd></div>
+    `;
+  }
 
   const fillSection = (id, text) => {
     const el = document.getElementById(id);
+    if (!el) return;
+    const sec = el.closest('.cs-section') || el.parentElement;
     if (text) {
-      el.innerHTML = `<p>${text}</p>`;
-      el.parentElement.style.display = 'block';
+      el.innerHTML = typeof text === 'string' && text.includes('<') ? text : `<p>${text}</p>`;
+      if (sec) sec.style.display = 'block';
     } else {
-      el.parentElement.style.display = 'none';
+      if (sec) sec.style.display = 'none';
     }
   };
 
-  fillSection('csProblem', project.problem || '');
-  fillSection('csSystem', project.system || '');
+  fillSection('csProblem', project.problem || project.challenge || '');
+  fillSection('csSystem', project.system || project.built || '');
   fillSection('csProduct', project.product || '');
-  fillSection('csEngineering', project.engineering || '');
+
+  const engineeringContent = [
+    project.engineering ? `<p>${project.engineering}</p>` : '',
+    project.highlights && project.highlights.length
+      ? `<ul class="cs-highlights-list">${project.highlights.map(h => `<li>${h}</li>`).join('')}</ul>`
+      : ''
+  ].filter(Boolean).join('');
+  fillSection('csEngineering', engineeringContent);
+
   fillSection('csResult', project.result || '');
 
-  document.getElementById('csCredits').innerHTML = renderProjectCredits(project);
+  // Collaborator credits
+  const creditsEl = document.getElementById('csCredits');
+  const creditsSec = document.getElementById('csCreditsSec') || creditsEl?.parentElement;
+  const creditsHtml = renderProjectCredits(project);
+  if (creditsEl) creditsEl.innerHTML = creditsHtml;
+  if (creditsSec) creditsSec.style.display = creditsHtml ? 'block' : 'none';
 
+  // Next Project
   const currentIndex = projects.findIndex(p => p.slug === slug);
   let nextProject = null;
   for (let i = currentIndex + 1; i < projects.length; i++) {
@@ -337,13 +554,19 @@ function renderCaseStudy(slug) {
       break;
     }
   }
-  if (!nextProject) nextProject = projects.find(p => p.slug);
+  if (!nextProject) nextProject = projects.find(p => p.slug && p.slug !== slug);
 
-  if (nextProject) {
-    document.getElementById('csNext').innerHTML = `
-      <p>Next Project</p>
-      <a href="/work/${nextProject.slug}" style="text-decoration:none;"><h2>${nextProject.name} <span aria-hidden="true">-&gt;</span></h2></a>
-    `;
+  const nextEl = document.getElementById('csNext');
+  if (nextEl) {
+    if (nextProject) {
+      nextEl.innerHTML = `
+        <p>Next Project</p>
+        <a href="/work/${nextProject.slug}" style="text-decoration:none;"><h2>${nextProject.name} <span aria-hidden="true">-&gt;</span></h2></a>
+      `;
+      nextEl.style.display = 'block';
+    } else {
+      nextEl.style.display = 'none';
+    }
   }
 
   document.title = project.name + " - Tariq & Co.Tech";
@@ -383,15 +606,25 @@ function handleRoute() {
     renderArchiveProjects();
   } else if (path.startsWith('/work/')) {
     const slug = path.split('/work/')[1].replace('/', '');
+
+    // Redirect deleted slugs to /work cleanly without 404
+    if (DELETED_SLUG_REDIRECTS.includes(slug)) {
+      history.replaceState(null, '', '/work');
+      mountPage('page-work');
+      renderArchiveProjects();
+      restoreRouteScroll();
+      return;
+    }
+
     mountPage('page-case-study');
     if (renderCaseStudy(slug)) {
       activePage?.classList.add('is-active');
     } else {
+      history.replaceState(null, '', '/work');
       mountPage('page-work');
       renderArchiveProjects();
     }
   } else {
-    // Fallback for file:// protocols or unknown routes
     document.title = "Tariq & Co.Tech - Software Studio";
     mountPage('page-home');
     renderFeaturedProjects();
