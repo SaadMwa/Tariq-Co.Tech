@@ -187,11 +187,49 @@
       <div class="container">
         <div class="section-heading">
           <p class="kicker">Selected Work</p>
-          <h2 class="section-title">Real projects, presented as product proof.</h2>
-          <p>Selected builds across business websites, product interfaces, and service-led web experiences.</p>
+          <h2 class="section-title">Production-minded software: fast, tested, and built to scale.</h2>
         </div>
         <div class="project-stage" id="featuredProjects" aria-live="polite"></div>
         <div class="project-grid" id="supportingProjects"></div>
+      </div>
+    </section>
+
+    <section class="how-i-work-section section-band" id="how-i-work">
+      <div class="container">
+        <div class="section-heading">
+          <p class="kicker">How I Work</p>
+          <h2 class="section-title">A direct engineering process from requirement to deployment.</h2>
+        </div>
+        <div class="how-i-work-grid" role="list">
+          <article class="how-step" role="listitem">
+            <span class="step-num">01</span>
+            <div class="step-content">
+              <h3>Understand</h3>
+              <p>Clarify workflow bottlenecks, define data models, and set concrete technical requirements before writing code.</p>
+            </div>
+          </article>
+          <article class="how-step" role="listitem">
+            <span class="step-num">02</span>
+            <div class="step-content">
+              <h3>Build</h3>
+              <p>Engineer clean, decoupled architectures with responsive interfaces, robust APIs, and scalable backends.</p>
+            </div>
+          </article>
+          <article class="how-step" role="listitem">
+            <span class="step-num">03</span>
+            <div class="step-content">
+              <h3>Test</h3>
+              <p>Validate reliability with unit and integration tests covering queue workers, database operations, and user flows.</p>
+            </div>
+          </article>
+          <article class="how-step" role="listitem">
+            <span class="step-num">04</span>
+            <div class="step-content">
+              <h3>Deliver</h3>
+              <p>Deploy to production environments with clean documentation, schema migrations, and smooth client handover.</p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -301,6 +339,39 @@
             <p>Clear roles. Visible ownership. One shared standard for the work.</p>
             <a href="/work" class="team-link">See the people behind our work <span class="link-arrow" aria-hidden="true">-&gt;</span></a>
           </aside>
+        </div>
+      </div>
+    </section>
+
+    
+    <!-- Testimonial section: rendered with hidden attribute until real client content is provided -->
+    <section class="testimonials-section" id="testimonials" hidden aria-hidden="true">
+      <div class="container">
+        <div class="section-heading">
+          <p class="kicker">Client Trust</p>
+          <h2 class="section-title">What clients say.</h2>
+        </div>
+        <div class="testimonials-grid" id="testimonialsMount">
+          <!-- TODO: Add verified client testimonials to populate this section -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing Call To Action -->
+    <section class="closing-cta-section" id="cta">
+      <div class="container">
+        <div class="closing-cta-card">
+          <div class="closing-cta-content">
+            <p class="kicker">Get in touch</p>
+            <h2 class="closing-cta-title">Have a project in mind? Let's talk.</h2>
+            <p class="closing-cta-desc">Whether you need an AI platform, business system, or custom web product, let's explore the right technical approach.</p>
+          </div>
+          <div class="closing-cta-action">
+            <a href="/#contact" class="button button-primary button-strong magnetic">
+              <span class="button-label">Start the Conversation</span>
+              <span class="button-icon" aria-hidden="true">-&gt;</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -422,7 +493,7 @@
             <div id="csResult"></div>
           </section>
 
-          <section class="cs-section">
+          <section class="cs-section" id="csCreditsSec" style="display:none;">
             <div class="cs-credits" id="csCredits"></div>
           </section>
         </div>
