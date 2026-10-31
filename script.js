@@ -25,15 +25,13 @@ const projects = [
     name: 'VidaAI',
     slug: 'vidaai',
     category: 'AI Assessment Platform',
-    year: '2026',
-    role: 'Full-Stack Architecture & Engineering',
-    status: 'In Development',
+    status: 'Demo',
     visualLabel: 'AI Assessment Generator',
-    // TODO: Add VidaAI screenshot to images/ and update image path
-    image: null,
-    // TODO: Add verified Live Demo URL when ready to display button
+    image: 'images/vidaai.png',
+    imageAlt: 'VidaAI assignments dashboard showing the sidebar navigation and an empty assignments state',
+    imageWidth: 1909,
+    imageHeight: 870,
     liveUrl: null,
-    liveLabel: 'Live Demo',
     // TODO: Add verified GitHub URL when ready to display button
     githubUrl: null,
     hook: 'An AI assessment generator that stays fast and responsive, even while heavy AI work runs in the background.',
@@ -46,21 +44,16 @@ const projects = [
       'Unit tests covering job processing and API logic, for reliability'
     ],
     technologies: ['Next.js', 'Express', 'MongoDB', 'Redis', 'BullMQ', 'WebSockets'],
-    services: ['System Architecture', 'Background Queues', 'Real-Time WebSockets', 'API Reliability'],
+    services: ['Background job queue', 'Real-time updates via WebSockets', 'Unit testing'],
     collaborators: [],
     problem: 'AI generation takes about 15 seconds. Running it inside a normal request would freeze the app and hurt the user experience.',
     system: 'A full-stack platform where educators generate assessments with AI. Generation runs in background worker services so the main app never blocks, and users see live progress in real time.',
-    result: 'A responsive, resilient assessment platform that handles heavy AI workflows without UI degradation or request timeouts.',
-    engineering: 'Decoupled background worker architecture using BullMQ and Redis to isolate CPU-intensive LLM workflows from the primary API process. Live job status updates are broadcast via persistent WebSocket channels directly to the Next.js client, backed by comprehensive unit tests covering queue orchestration and API endpoints.',
     featured: true
   },
   {
     name: 'AI Business Management Platform',
     slug: 'ai-business-management-platform',
     category: 'Conversational Business SaaS',
-    year: '2026',
-    role: 'Full-Stack & AI Systems Engineering',
-    status: 'Live',
     visualLabel: 'AI Management Platform',
     image: 'images/aisaas.png',
     // TODO: Add verified Live Site URL when ready to display button
@@ -79,20 +72,16 @@ const projects = [
       'Integration tests confirming each command does exactly what the user intended'
     ],
     technologies: ['React', 'Node.js', 'MongoDB', 'Gemini API', 'JWT'],
-    services: ['Conversational UI', 'API Integration', 'Authentication & JWT', 'Integration Testing'],
+    services: ['Natural-language commands', 'JWT authentication', 'Integration testing'],
     collaborators: [],
     problem: 'Traditional dashboards need menus, forms, and training. Non-technical users just want to say "add this" or "show me that."',
     system: 'A SaaS platform where users create, read, update, and delete business records using plain-language commands, powered by the Gemini API with responses in about 3 seconds.',
-    result: 'Intuitive business data management delivering rapid ~3-second conversational CRUD operations without complex database forms.',
-    engineering: 'Engineered an intent-parsing pipeline leveraging the Gemini API to reliably map natural-language business prompts into safe database transactions. Built with a decoupled frontend and backend deployed independently on Vercel, guarded by comprehensive integration test suites verifying command fidelity and authorization states.',
     featured: true
   },
   {
     name: 'University Website & CMS',
     slug: 'university-website-cms',
     category: 'Dynamic CMS & Web Platform',
-    year: '2026',
-    role: 'CMS Engineering & Full-System Delivery',
     status: 'Delivered',
     visualLabel: 'Institutional CMS',
     image: 'images/university-cms.svg',
@@ -109,12 +98,10 @@ const projects = [
       'Delivered as a complete system and handed over for deployment'
     ],
     technologies: ['PHP', 'MySQL', 'HTML', 'CSS', 'Bootstrap'],
-    services: ['Custom CMS Architecture', 'Admin Dashboard', 'Database Design', 'Client Handover'],
+    services: ['Custom CMS on MySQL', 'Admin panel', 'Deployment handover'],
     collaborators: [],
     problem: "The university's website was static, so every change required a developer. The hosting environment also limited the technology options.",
     system: 'A dynamic website with an admin panel where staff manage page content, announcements, faculty listings, and media uploads themselves.',
-    result: 'A self-sustaining institutional platform allowing non-technical staff to publish announcements, faculty profiles, and updates autonomously.',
-    engineering: 'Built a custom relational content management engine designed to run seamlessly on restricted server infrastructure. Employs lightweight PHP and MySQL with a clean administrative interface, complete schema migrations, and full operational documentation for independent deployment.',
     featured: true
   },
   {
@@ -332,7 +319,7 @@ function renderProjectCardContent(project) {
 
   return `
     <div class="project-line">
-      <span>${project.year}</span>
+      ${project.year ? `<span>${project.year}</span>` : ""}
       <span>${project.category}</span>
     </div>
     <h3 class="project-name">${project.name}</h3>
@@ -385,10 +372,10 @@ function renderMedia(project) {
             <span></span><span></span><span></span>
             <strong>${project.category}</strong>
           </div>
-          <img class="main-screen" src="${image}" alt="${project.name} project screenshot" loading="lazy" decoding="async" />
+          <img class="main-screen" src="${image}" alt="${project.imageAlt || (project.name + " project screenshot")}" ${project.imageWidth && project.imageHeight ? `width="${project.imageWidth}" height="${project.imageHeight}"` : ""} loading="lazy" decoding="async" />
         </div>
         <div class="detail-screen" aria-hidden="true">
-          <span>${project.status || 'Live'}</span>
+          ${project.status ? `<span>${project.status}</span>` : ""}
           <img src="${image}" alt="" loading="lazy" decoding="async" />
         </div>
       </div>
@@ -401,12 +388,7 @@ function renderMedia(project) {
       <div class="abstract-window">
         <span>${project.visualLabel || project.category}</span>
         <strong>${project.name}</strong>
-        <p class="abstract-placeholder-note">Production Architecture &amp; Service Pipeline</p>
         <div class="abstract-flow"><i></i><i></i><i></i><i></i></div>
-      </div>
-      <div class="detail-screen abstract-detail" aria-hidden="true">
-        <span>Pipeline</span>
-        <strong>Queue -&gt; Worker -&gt; WS</strong>
       </div>
     </div>
   `;
@@ -505,7 +487,7 @@ function renderCaseStudy(slug) {
     }
 
     metaEl.innerHTML = `
-      <div class="cs-meta-item"><dt>Year</dt><dd>${project.year}</dd></div>
+    ${project.year ? `<div class="cs-meta-item"><dt>Year</dt><dd>${project.year}</dd></div>` : ""}
       <div class="cs-meta-item"><dt>Type</dt><dd>${project.category}</dd></div>
       <div class="cs-meta-item"><dt>Core Tech</dt><dd>${(project.technologies || []).slice(0, 4).join(', ')}</dd></div>
       <div class="cs-meta-item"><dt>Links</dt><dd>${actions.length ? actions.join(' &middot; ') : 'Internal / Private System'}</dd></div>
