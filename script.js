@@ -8,16 +8,6 @@ const people = {
       { label: 'GitHub', url: 'https://github.com/SaadMwa' },
       { label: 'LinkedIn', url: 'https://www.linkedin.com/in/saad-tariq-ab7827336/' }
     ]
-  },
-  mahak: {
-    label: 'Project Contributor',
-    name: 'Mahak',
-    role: 'Web Development Collaborator',
-    avatar: 'MK',
-    links: [
-      { label: 'Instagram', url: 'https://www.instagram.com/mahak_codes22/' },
-      { label: 'LinkedIn', url: 'https://www.linkedin.com/in/mahak-webdev/' }
-    ]
   }
 };
 
@@ -64,91 +54,6 @@ const projects = [
     result: 'A responsive hospitality website with a strong first impression and visible ordering path.',
     engineering: 'The build keeps the presentation lightweight while preserving large visual impact.',
     featured: true
-  },
-  {
-    name: 'TechStem Technologies',
-    category: 'Technology company website',
-    description: 'A marketing and service platform developed to organize complex technical offerings into direct, readable service pathways for prospective clients.',
-    year: '2026',
-    role: 'Web development collaborator',
-    services: ['Front-end execution', 'Responsive website', 'Service presentation'],
-    status: 'Live',
-    image: 'images/tecstem_project.PNG',
-    liveUrl: 'https://techstem-technologies.vercel.app/',
-    slug: 'techstem-technologies',
-    technologies: ['Service Pathways', 'Technical Marketing', 'Content Architecture'],
-    collaborators: [
-      { ...people.mahak, creditRole: 'Web Development' }
-    ],
-    problem: 'The project needed a clean technology-company presentation with clear service messaging.',
-    system: 'The layout uses structured content blocks, confident spacing, and direct navigation.',
-    result: 'A responsive marketing website built to communicate technical services quickly.',
-    engineering: 'Front-end execution focuses on maintainable layout, responsive behavior, and polished presentation.',
-    featured: true
-  },
-  {
-    name: 'Online Course Landing Page',
-    category: 'Education landing page',
-    description: 'A conversion-focused enrollment system created to streamline student registration, course detailing, and syllabus presentation into one flow.',
-    image: 'images/online_course.PNG',
-    liveUrl: 'https://online-course-landing-page-eight.vercel.app/',
-    slug: null,
-    year: '2026',
-    services: ['Landing page', 'Education UI', 'Responsive sections'],
-    status: 'Live',
-    technologies: ['Student Registration', 'Syllabus Presentation', 'Conversion Optimization'],
-    collaborators: [
-      { ...people.mahak, creditRole: 'Web Development' }
-    ],
-    featured: false
-  },
-  {
-    name: 'E-Commerce App',
-    category: 'E-commerce experience',
-    description: 'A unified retail interface engineered to replace fragmented purchasing steps with a smooth product discovery and checkout experience.',
-    image: 'images/e-commerce.PNG',
-    liveUrl: 'https://e-commerce-app-eta-dun.vercel.app/',
-    slug: null,
-    year: '2026',
-    services: ['E-commerce UI', 'Product browsing', 'Responsive app'],
-    status: 'Live',
-    technologies: ['Retail Interface', 'Product Discovery', 'Checkout Flow'],
-    collaborators: [
-      { ...people.mahak, creditRole: 'Web Development' }
-    ],
-    featured: false
-  },
-  {
-    name: 'Dental Clinic',
-    category: 'Healthcare website',
-    description: 'A patient management front-end designed to consolidate appointment booking, clinic services, and contact information into a trusted medical resource.',
-    image: 'images/dental_clinic.PNG',
-    liveUrl: 'https://dental-clinic-seven-iota.vercel.app/',
-    slug: null,
-    year: '2026',
-    services: ['Healthcare UI', 'Service pages', 'Responsive web'],
-    status: 'Live',
-    technologies: ['Patient Front-end', 'Appointment Booking', 'Medical Resource'],
-    collaborators: [
-      { ...people.mahak, creditRole: 'Web Development' }
-    ],
-    featured: false
-  },
-  {
-    name: 'Veylora Fine Dining',
-    category: 'Fine dining website',
-    description: 'An immersive digital reservation platform built to reflect premium hospitality while guiding guests straight to table booking.',
-    image: 'images/Veylora.PNG',
-    liveUrl: 'https://veylora-the-fine-dining.vercel.app/',
-    slug: null,
-    year: '2026',
-    services: ['Restaurant UI', 'Editorial layout', 'Responsive web'],
-    status: 'Concept',
-    technologies: ['Digital Reservation', 'Premium Hospitality', 'Brand Interface'],
-    collaborators: [
-      { ...people.mahak, creditRole: 'Web Development' }
-    ],
-    featured: false
   }
 ];
 
