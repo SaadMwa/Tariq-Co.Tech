@@ -1047,7 +1047,7 @@ function initContactForm() {
       'Workflow or project:',
       fields.message.value.trim()
     ].join('\n');
-    const mailtoUrl = `mailto:saadtariq.dev@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const mailtoUrl = `mailto:tariqcotech@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
     window.setTimeout(() => {
       status.className = 'form-status success';
